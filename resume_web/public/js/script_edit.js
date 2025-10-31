@@ -1,6 +1,18 @@
 const form = document.getElementById('resumeForm');
 const saveBtn = document.getElementById('saveBtn');
 
+// Make button gray and disabled initially
+saveBtn.disabled = true;
+saveBtn.style.background = '#cccccc';
+saveBtn.style.cursor = 'not-allowed';
+
+// Enable when user makes changes
+form.addEventListener('input', () => {
+    saveBtn.disabled = false;
+    saveBtn.style.background = 'linear-gradient(135deg, #8e44ad, #9b59b6)';
+    saveBtn.style.cursor = 'pointer';
+});
+
 form.addEventListener('input', () => {
     saveBtn.disabled = false;
     saveBtn.style.background = '#8e44ad';
@@ -62,3 +74,8 @@ function addActivity() {
     `;
     document.getElementById('activitiesFields').appendChild(div);
 }
+
+form.addEventListener('input', () => {
+    saveBtn.disabled = false;
+    saveBtn.style.background = '#8e44ad';
+});

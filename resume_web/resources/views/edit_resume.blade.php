@@ -129,5 +129,14 @@ use Illuminate\Support\Str;
         <button type="submit" id="saveBtn">💾 Save Resume</button>
     </form>
 </div>
+
+<script>
+// Check saved theme and apply it
+const currentTheme = localStorage.getItem('theme') || 'light';
+if (currentTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+}
+</script>
+
 </body>
 </html>

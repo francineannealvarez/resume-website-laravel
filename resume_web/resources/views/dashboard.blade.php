@@ -7,19 +7,22 @@ use Illuminate\Support\Str;
 <head>
 <meta charset="UTF-8">
 <title>Resume - {{ $resume->fullname ?? 'No Name Yet' }}</title>
-<link rel="stylesheet" href="{{ asset('css/styles_resume.css') }}">
+<link rel="stylesheet" href="{{ asset('css/styles_dashboard.css') }}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
     <div class="top-bar">
         <div class="dark-mode-toggle" onclick="toggleDarkMode()">
-            <span class="toggle-icon">🌙</span>
-            <div class="toggle-switch"></div>
             <span class="toggle-icon">☀️</span>
+            <div class="toggle-switch"></div>
+            <span class="toggle-icon">🌙</span>
         </div>
         
         <div class="button-group">
+            <a href="{{ route('resume.public', ['id' => auth()->id()]) }}" target="_blank" class="btn share-btn">
+                <i class="fas fa-link"></i> Share Resume
+            </a>
             <a href="{{ route('resume.edit') }}" class="btn edit-btn">
                 <i class="fas fa-pencil-alt"></i> Edit Resume
             </a>
@@ -148,7 +151,6 @@ use Illuminate\Support\Str;
     </script>
     @endif
 
-    // Check for saved theme preference or default to light mode
     <script>
     const currentTheme = localStorage.getItem('theme') || 'light';
     if (currentTheme === 'dark') {

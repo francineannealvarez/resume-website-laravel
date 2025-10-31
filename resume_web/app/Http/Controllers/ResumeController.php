@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\Resume;
+use App\Models\User;;
 
 class ResumeController extends Controller
 {
@@ -18,7 +19,7 @@ class ResumeController extends Controller
         $resume = $user->resumes()->latest()->first();
 
         if (!$resume) {
-            return view('resume', [
+            return view('dashboard', [
                 'resume' => null,
                 'skills' => [],
                 'experience' => [],
@@ -30,7 +31,7 @@ class ResumeController extends Controller
         // Eager load child relationships
         $resume->load(['skills', 'experiences', 'education', 'activities']);
 
-        return view('resume', [
+        return view('dashboard', [
             'resume' => $resume,
             'skills' => $resume->skills,
             'experience' => $resume->experiences,
@@ -216,5 +217,30 @@ class ResumeController extends Controller
             ->setPaper('a4');
 
         return $pdf->download('resume_' . $user->username . '.pdf');
+    }
+
+    // Public view - no login needed
+    public function publicView($id)
+    {
+        // Find user by ID (no auth needed)
+        $user = User::findOrFail($id);
+        
+        // Fetch latest resume for that user
+        $resume = $user->resumes()->latest()->first();
+
+        if (!$resume) {
+            abort(404, 'Resume not found');
+        }
+
+        // Eager load child relationships
+        $resume->load(['skills', 'experiences', 'education', 'activities']);
+
+        return view('public_resume', [  // Different view!
+            'resume' => $resume,
+            'skills' => $resume->skills,
+            'experience' => $resume->experiences,
+            'education' => $resume->education,
+            'activities' => $resume->activities,
+        ]);
     }
 }
