@@ -5,7 +5,6 @@
     <title>Login Form</title>
     <!-- Font Awesome for eye icons (CDN) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Your CSS -->
     <link rel="stylesheet" href="{{ asset('css/styles_login.css') }}">
 </head>
 <body>
@@ -14,7 +13,7 @@
 
         <!-- Laravel login form -->
         <form method="POST" action="{{ route('login.post') }}" class="{{ $errors->any() ? 'shake' : '' }}">
-            @csrf <!-- CSRF token -->
+            @csrf 
 
             <!-- Username -->
             <label for="username">Username:</label>
@@ -60,7 +59,6 @@
         @endif
     </div>
 
-    <!-- JS -->
     <script src="{{ asset('js/script_login.js') }}" defer></script>
 </body>
 </html>

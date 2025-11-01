@@ -124,8 +124,6 @@ class ResumeController extends Controller
 
         $resumeId = $resume->resume_id;
 
-        // --- Insert child rows for this resume only ---
-
         // Skills
         if ($request->filled('skills')) {
             foreach ($request->input('skills') as $skillName) {
@@ -195,7 +193,6 @@ class ResumeController extends Controller
                 ]);
             }
         }
-
 
         return redirect()->route('resume.edit')->with('status', 'Resume saved successfully!');
     }

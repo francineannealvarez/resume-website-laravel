@@ -18,8 +18,7 @@ use Illuminate\Support\Str;
         <a href="{{ route('resume') }}" class="btn back-btn">⬅ Back to View Resume</a>
         <h2>Edit Resume</h2>
     </div>
-    
-    <!-- rest of your form -->
+
     <!-- Success/Error messages -->
     @if(session('status'))
         <p class="success">✅ {{ session('status') }}</p>
